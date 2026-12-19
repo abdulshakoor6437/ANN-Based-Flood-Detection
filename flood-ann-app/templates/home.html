@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flood Mapping ANN</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Flood Mapping with an ANN</h1>
+    <p>This app uses an Artificial Neural Network trained on the <b>Sen1Floods11</b> dataset.
+       Enter Sentinel-1 radar values for a pixel and the model predicts whether it is
+       <b>water (flooded)</b> or <b>not water</b>.</p>
+    <p class="note">Problem type: binary classification. Features: VV, VH, their 5x5 local averages, and VV - VH.</p>
+    <a class="btn" href="{{ url_for('predict') }}">Make a prediction</a>
+  </div>
+</body>
+</html>

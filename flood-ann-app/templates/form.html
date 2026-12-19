@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Form</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Enter Radar Values</h1>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST" action="{{ url_for('predict') }}">
+      {% for label, name in fields %}
+        <label for="{{ name }}">{{ label }}</label>
+        <input type="text" id="{{ name }}" name="{{ name }}" placeholder="e.g. -15.2" value="{{ values.get(name, '') }}">
+      {% endfor %}
+      <button class="btn" type="submit">Predict</button>
+    </form>
+    <p class="note">Typical values: water has low values (about -20 dB VV, -27 dB VH); dry land is higher (about -10 dB VV, -17 dB VH).</p>
+    <a href="{{ url_for('home') }}">Back to home</a>
+  </div>
+</body>
+</html>

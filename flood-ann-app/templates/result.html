@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Prediction Result</h1>
+    <div class="result {{ 'water' if is_water else 'land' }}">{{ label }}</div>
+    <p>Probability of water: <b>{{ prob_water }}%</b></p>
+    <p>Probability of not water: <b>{{ prob_land }}%</b></p>
+    <h3>Your input</h3>
+    <ul>
+      {% for key, val in values.items() %}<li>{{ key }}: {{ val }}</li>{% endfor %}
+    </ul>
+    <a class="btn" href="{{ url_for('predict') }}">Try another</a>
+  </div>
+</body>
+</html>
